@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <title>Carrello - Anteprima</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<header class="topbar">
+    <a class="logo" href="index.html">Sound<span>Vault</span></a>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="sell.html">Vendi</a>
+        <a href="favorites.html">Preferiti</a>
+        <a href="cart.html">Carrello <span id="cartCount">0</span></a>
+        <a href="tracking.html">Traccia ordine</a>
+        <a href="account.html" id="accountNav">Account</a>
+    </nav>
+</header>
+
+<main class="container narrow">
+    <section class="panel">
+        <h1>Carrello</h1>
+        <div id="cartItems"></div>
+        <h2 id="cartTotal">Totale: €0,00</h2>
+
+        <div class="checkout-actions">
+            <a class="btn ghost" href="index.html">Continua gli acquisti</a>
+            <a class="btn primary" id="checkoutButton" href="checkout.html">
+                Procedi all’ordine
+            </a>
+        </div>
+
+        <p class="muted">
+            Prima aggiungi almeno un album al carrello, poi clicca “Procedi all’ordine”.
+            Se il carrello non si aggiorna, puoi comunque aprire il checkout da questo pulsante.
+        </p>
+    </section>
+</main>
+
+<footer class="footer">
+    <p>SoundVault — anteprima HTML senza XAMPP.</p>
+</footer>
+<script src="assets/js/script.js"></script>
+</body>
+</html>

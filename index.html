@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <title>SoundVault - Anteprima</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<header class="topbar">
+    <a class="logo" href="index.html">Sound<span>Vault</span></a>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="sell.html">Vendi</a>
+        <a href="favorites.html">Preferiti</a>
+        <a href="cart.html">Carrello <span id="cartCount">0</span></a>
+        <a href="tracking.html">Traccia ordine</a>
+        <a href="account.html" id="accountNav">Account</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <div>
+        <p class="badge">Marketplace musicale</p>
+        <h1>Compra e vendi CD e vinili con stile.</h1>
+        <p>Una vetrina elegante per comprare e vendere CD e vinili, con filtri, carrello e checkout.</p>
+        <a href="sell.html" class="btn primary">Metti in vendita</a>
+        <a href="#catalogo" class="btn ghost">Sfoglia album</a>
+    </div>
+</section>
+
+<main id="catalogo" class="container">
+    <section class="filters">
+        <h2>Cerca il tuo prossimo album</h2>
+        <form onsubmit="return false">
+            <input id="search" type="text" placeholder="Artista o titolo...">
+            <select id="genre">
+                <option value="">Tutti i generi</option>
+                <option value="Rock">Rock</option>
+                <option value="Pop">Pop</option>
+                <option value="Jazz">Jazz</option>
+                <option value="Rap">Rap</option>
+                <option value="Trap">Trap</option>
+            </select>
+            <select id="format">
+                <option value="">CD e Vinili</option>
+                <option value="CD">CD</option>
+                <option value="Vinile">Vinile</option>
+            </select>
+            <select id="condition">
+                <option value="">Tutte le condizioni</option>
+                <option value="Come nuovo">Come nuovo</option>
+                <option value="Ottime condizioni">Ottime condizioni</option>
+                <option value="Usato buono">Usato buono</option>
+                <option value="Usato discreto">Usato discreto</option>
+            </select>
+            <input id="maxPrice" type="number" step="0.01" placeholder="Prezzo max">
+        </form>
+    </section>
+
+    <section class="grid" id="albumGrid"></section>
+</main>
+
+<footer class="footer">
+    <p>SoundVault — anteprima HTML senza XAMPP.</p>
+</footer>
+<script src="assets/js/script.js"></script>
+</body>
+</html>

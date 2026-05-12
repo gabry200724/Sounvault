@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <title>Account - SoundVault</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<header class="topbar">
+    <a class="logo" href="index.html">Sound<span>Vault</span></a>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="sell.html">Vendi</a>
+        <a href="favorites.html">Preferiti</a>
+        <a href="cart.html">Carrello <span id="cartCount">0</span></a>
+        <a href="tracking.html">Traccia ordine</a>
+        <a href="account.html" id="accountNav">Account</a>
+    </nav>
+</header>
+
+<main class="container account-layout">
+    <section class="panel">
+        <h1>Crea account</h1>
+        <p class="muted">Registrati per acquistare, creare ordini e tracciarli.</p>
+
+        <form class="form" onsubmit="registerUser(event)">
+            <label>Nome e cognome</label>
+            <input name="name" type="text" placeholder="Mario Rossi" required>
+
+            <label>Email</label>
+            <input name="email" type="email" placeholder="mario@email.com" required>
+
+            <label>Password</label>
+            <input name="password" type="password" placeholder="Scegli una password" required>
+
+            <button class="btn primary" type="submit">Crea account</button>
+        </form>
+    </section>
+
+    <section class="panel">
+        <h1>Accedi</h1>
+        <p class="muted">Hai già un account? Entra qui.</p>
+
+        <form class="form" onsubmit="loginUser(event)">
+            <label>Email</label>
+            <input name="email" type="email" placeholder="mario@email.com" required>
+
+            <label>Password</label>
+            <input name="password" type="password" placeholder="La tua password" required>
+
+            <button class="btn primary" type="submit">Accedi</button>
+        </form>
+
+        <div class="order-box">
+            <h2>Account attuale</h2>
+            <div id="currentUserBox"></div>
+            <button class="btn ghost" onclick="logoutUser()">Esci</button>
+        </div>
+    </section>
+</main>
+
+<footer class="footer">
+    <p>SoundVault — anteprima HTML senza XAMPP.</p>
+</footer>
+<script src="assets/js/script.js"></script>
+<script>
+    renderCurrentUserBox();
+</script>
+</body>
+</html>

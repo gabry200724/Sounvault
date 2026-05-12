@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <title>Traccia ordine - SoundVault</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<header class="topbar">
+    <a class="logo" href="index.html">Sound<span>Vault</span></a>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="sell.html">Vendi</a>
+        <a href="favorites.html">Preferiti</a>
+        <a href="cart.html">Carrello <span id="cartCount">0</span></a>
+        <a href="tracking.html">Traccia ordine</a>
+        <a href="account.html" id="accountNav">Account</a>
+    </nav>
+</header>
+
+<main class="container narrow">
+    <section class="panel">
+        <h1 id="trackingTitle">I miei ordini</h1>
+        <p class="muted" id="trackingSubtitle">Qui trovi automaticamente i tuoi ordini e il loro stato.</p>
+        <div id="trackingResult"></div>
+    </section>
+</main>
+
+<footer class="footer">
+    <p>SoundVault — anteprima HTML senza XAMPP.</p>
+</footer>
+<script src="assets/js/script.js"></script>
+<script>renderMyOrdersPage();</script>
+</body>
+</html>

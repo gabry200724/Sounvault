@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <title>Checkout - SoundVault</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<header class="topbar">
+    <a class="logo" href="index.html">Sound<span>Vault</span></a>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="sell.html">Vendi</a>
+        <a href="favorites.html">Preferiti</a>
+        <a href="cart.html">Carrello <span id="cartCount">0</span></a>
+        <a href="tracking.html">Traccia ordine</a>
+        <a href="account.html" id="accountNav">Account</a>
+    </nav>
+</header>
+
+<main class="container">
+    <div class="checkout-layout">
+        <section class="panel">
+            <h1>Completa l’ordine</h1>
+            <p class="muted">Compila i dati dell’ordine. Se hai creato un account, nome ed email vengono collegati al tuo profilo.</p><div id="checkoutUserNotice"></div>
+
+            <form id="checkoutForm" class="form" onsubmit="createRealPreviewOrder(event)">
+                <h2>Dati cliente</h2>
+
+                <label>Nome e cognome</label>
+                <input name="customerName" type="text" placeholder="Mario Rossi" required>
+
+                <div class="two-cols">
+                    <div>
+                        <label>Email</label>
+                        <input name="email" type="email" placeholder="mario@email.com" required>
+                    </div>
+                    <div>
+                        <label>Telefono</label>
+                        <input name="phone" type="tel" placeholder="333 1234567" required>
+                    </div>
+                </div>
+
+                <h2>Indirizzo di spedizione</h2>
+
+                <label>Via e numero civico</label>
+                <input name="address" type="text" placeholder="Via Roma 25" required>
+
+                <div class="two-cols">
+                    <div>
+                        <label>Città</label>
+                        <input name="city" type="text" placeholder="Milano" required>
+                    </div>
+                    <div>
+                        <label>CAP</label>
+                        <input name="cap" type="text" placeholder="20100" required>
+                    </div>
+                </div>
+
+                <label>Note per il venditore/corriere</label>
+                <textarea name="notes" placeholder="Es. consegnare dopo le 16, citofono Rossi..."></textarea>
+
+                <h2>Spedizione</h2>
+
+                <label class="radio-box">
+                    <input type="radio" name="shipping" value="Ritiro a mano" data-price="0" checked>
+                    Ritiro a mano — gratis
+                </label>
+
+                <label class="radio-box">
+                    <input type="radio" name="shipping" value="Corriere tracciato" data-price="6.90">
+                    Corriere tracciato — €6,90
+                </label>
+
+                <h2>Pagamento</h2>
+
+                <select name="payment" required>
+                    <option value="Pagamento alla consegna">Pagamento alla consegna</option>
+                    <option value="Bonifico bancario">Bonifico bancario</option>
+                    <option value="Carta / PayPal demo">Carta / PayPal demo</option>
+                </select>
+
+                <button class="btn primary" type="submit">Conferma ordine</button>
+            </form>
+        </section>
+
+        <aside class="panel order-summary">
+            <h2>Riepilogo ordine</h2>
+            <div id="checkoutSummary"></div>
+            <h2 id="checkoutTotal">Totale: €0,00</h2>
+            <p class="muted">Questa anteprima salva l’ordine nel browser usando JavaScript.</p>
+        </aside>
+    </div>
+</main>
+
+<footer class="footer">
+    <p>SoundVault — anteprima HTML senza XAMPP.</p>
+</footer>
+<script src="assets/js/script.js"></script>
+<script>
+    renderCheckoutUserNotice();
+    renderCheckoutSummary();
+    document.querySelectorAll("input[name='shipping']").forEach(input => {
+        input.addEventListener("change", renderCheckoutSummary);
+    });
+</script>
+</body>
+</html>
